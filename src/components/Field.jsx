@@ -5,6 +5,7 @@ const Field = (props) => {
     label,
     type = 'text',
     onInput,
+    value,
   } = props
     return (
         <div className={`field ${className}`}>
@@ -20,6 +21,7 @@ const Field = (props) => {
             placeholder=" "
             autoComplete="off"
             type={type}
+            value={value}
             onInput = {onInput}
           />
         </div>

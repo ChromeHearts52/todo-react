@@ -15,7 +15,7 @@ const ToDoItem = (props) => {
           type="checkbox"
           checked={isDone}
           onChange={({target}) => {
-            onTaskCompleteChange(id, title, target.checked)
+            onTaskCompleteChange(id, target.checked)
           }}
         />
         <label
@@ -28,7 +28,7 @@ const ToDoItem = (props) => {
           className="todo-item__delete-button"
           aria-label="Delete"
           title="Delete"
-          onClick={() => onDeleteTaskButtonClick(title)}
+          onClick={() => onDeleteTaskButtonClick(id)}
         >
           <svg
             width="20"

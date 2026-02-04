@@ -1,3 +1,4 @@
+import { useState } from "react"
 import AddTaskForm from "./AddTaskForm"
 import SearchTaskForm from "./SearchTaskForm"
 import ToDoInfo from "./ToDoInfo"
@@ -5,24 +6,41 @@ import ToDoList from "./ToDoList"
 
 
 const ToDo = () => {
-  const tasks = [
+  const [tasks, setTasks] = useState([
     {id: 'task-1', title: 'Научится программировать', isDone: true},
     {id: 'task-2', title: 'Выучить английский', isDone: false},
     {id: 'task-3', title: 'Научится играть в бильярд', isDone: true},
     {id: 'task-4', title: 'Купить продукты', isDone: true},
-  ]
+  ])
+
+  const [newTaskTitle, setNewTaskTitle] = useState('')
+
 
   const DeleteAllTasks = () => {
-    console.log('Удаляем все задачи');
+    const isConfirmed = confirm('Are you sure you want to delete all?')
+    if (isConfirmed){
+      setTasks([])
+    }
     
   }
 
-  const DeleteTask = (taskTitle) => {
-    console.log(`Удаляем task: ${taskTitle}`);
+  const DeleteTask = (taskId) => {
+    setTasks(
+      tasks.filter((task) => task.id !== taskId)
+    )
   }  
 
-  const toggleTaskComplete = (taskId, taskTitle, isDone) => {
-    console.log(`Задача с taskId: ${taskId}, c title: ${taskTitle}, ${isDone ? 'выполнена' : 'не выполнена'}`);
+  const toggleTaskComplete = (taskId, isDone) => {
+    setTasks(
+      tasks.map((task) => {
+        if (task.id === taskId){
+          return {...task, isDone}
+        }
+
+        return task
+      })
+    )
+
   }
 
   const filterTasks = (query) => {
@@ -31,7 +49,17 @@ const ToDo = () => {
   }
 
   const addTask = () => {
-    console.log('Задача добавлена');
+    if (newTaskTitle.trim().length > 0) {
+      const newTask = {
+        id: crypto?.randomUUID() ?? Date.now().toString(),
+        title: newTaskTitle,
+        isDone: false
+      }
+
+      setTasks([...tasks, newTask])
+      setNewTaskTitle('')
+
+    }
     
   }
   
@@ -40,6 +68,8 @@ const ToDo = () => {
       <h1 className="todo__title">To Do List</h1>
       <AddTaskForm 
         addTask = {addTask}
+        newTaskTitle = {newTaskTitle}
+        setNewTaskTitle ={setNewTaskTitle}
       />    
       <SearchTaskForm 
         onSearchInput = {filterTasks}
