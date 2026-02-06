@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect} from "react"
 import AddTaskForm from "./AddTaskForm"
 import SearchTaskForm from "./SearchTaskForm"
 import ToDoInfo from "./ToDoInfo"
@@ -61,6 +61,11 @@ const ToDo = () => {
     }
     
   }
+
+  useEffect(() => {
+    console.log('Сохраняем данные в хранилище, т к изменился tasks:', tasks);
+    localStorage.setItem('tasks', JSON.stringify(tasks))
+  },[tasks])
   
     return (
     <div className="todo">
