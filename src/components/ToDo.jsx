@@ -1,4 +1,4 @@
-import { useState, useEffect} from "react"
+import { useState, useEffect, use} from "react"
 import AddTaskForm from "./AddTaskForm"
 import SearchTaskForm from "./SearchTaskForm"
 import ToDoInfo from "./ToDoInfo"
@@ -6,12 +6,26 @@ import ToDoList from "./ToDoList"
 
 
 const ToDo = () => {
-  const [tasks, setTasks] = useState([
-    {id: 'task-1', title: 'Научится программировать', isDone: true},
-    {id: 'task-2', title: 'Выучить английский', isDone: false},
-    {id: 'task-3', title: 'Научится играть в бильярд', isDone: true},
-    {id: 'task-4', title: 'Купить продукты', isDone: true},
-  ])
+  // const [tasks, setTasks] = useState([
+  //   {id: 'task-1', title: 'Научится программировать', isDone: true},
+  //   {id: 'task-2', title: 'Выучить английский', isDone: false},
+  //   {id: 'task-3', title: 'Научится играть в бильярд', isDone: true},
+  //   {id: 'task-4', title: 'Купить продукты', isDone: true},
+  // ])
+  const [tasks, setTasks] = useState( () => {
+    const savedTasks = localStorage.getItem('tasks')
+
+    if(savedTasks){
+      return JSON.parse(savedTasks)
+    }
+
+    return [
+      {id: 'task-1', title: 'Научится программировать', isDone: true},
+      {id: 'task-2', title: 'Выучить английский', isDone: false},
+      {id: 'task-3', title: 'Научится играть в бильярд', isDone: true},
+      {id: 'task-4', title: 'Купить продукты', isDone: true},
+    ]
+})
 
   const [newTaskTitle, setNewTaskTitle] = useState('')
 
@@ -63,7 +77,6 @@ const ToDo = () => {
   }
 
   useEffect(() => {
-    console.log('Сохраняем данные в хранилище, т к изменился tasks:', tasks);
     localStorage.setItem('tasks', JSON.stringify(tasks))
   },[tasks])
   
