@@ -40,7 +40,6 @@ const ToDo = () => {
         return task
       })
     )
-
   }
 
   const filterTasks = (query) => {

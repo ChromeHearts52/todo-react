@@ -6,11 +6,9 @@ const ToDoList = (props) => {
     onDeleteTaskButtonClick,
     onTaskCompleteChange,
   } = props
-  
+
   const hasTasks = true
 
-
-  
   if (!hasTasks){
       return (
           <div className="todo__empty-message"></div>
@@ -30,7 +28,6 @@ const ToDoList = (props) => {
         ))}
       </ul>
   )
-
 }
 
 export default ToDoList
