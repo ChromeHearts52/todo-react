@@ -28,6 +28,7 @@ const ToDo = () => {
 })
 
   const [newTaskTitle, setNewTaskTitle] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
 
 
   const DeleteAllTasks = () => {
@@ -56,11 +57,6 @@ const ToDo = () => {
     )
   }
 
-  const filterTasks = (query) => {
-    console.log(`Поиск: ${query}`);
-    
-  }
-
   const addTask = () => {
     if (newTaskTitle.trim().length > 0) {
       const newTask = {
@@ -79,7 +75,12 @@ const ToDo = () => {
   useEffect(() => {
     localStorage.setItem('tasks', JSON.stringify(tasks))
   },[tasks])
-  
+
+    const clearSearchQuery = searchQuery.trim().toLowerCase()
+    const filteredTasks = clearSearchQuery.length > 0
+    ? tasks.filter(({title}) => title.toLowerCase().includes(clearSearchQuery))
+    : null
+
     return (
     <div className="todo">
       <h1 className="todo__title">To Do List</h1>
@@ -89,7 +90,8 @@ const ToDo = () => {
         setNewTaskTitle ={setNewTaskTitle}
       />    
       <SearchTaskForm 
-        onSearchInput = {filterTasks}
+        searchQuery = {searchQuery}
+        setSearchQuery = {setSearchQuery}
       />
       <ToDoInfo
         total={tasks.length} 
