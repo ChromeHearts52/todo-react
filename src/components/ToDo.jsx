@@ -100,6 +100,7 @@ const ToDo = () => {
       />
       <ToDoList 
         tasks = {tasks}
+        filteredTasks = {filteredTasks}
         onDeleteTaskButtonClick = {DeleteTask}
         onTaskCompleteChange = {toggleTaskComplete}
       />

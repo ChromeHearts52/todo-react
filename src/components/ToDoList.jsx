@@ -3,6 +3,7 @@ import ToDoItem from "./ToDoItem"
 const ToDoList = (props) => {
   const {
     tasks = [],
+    filteredTasks,
     onDeleteTaskButtonClick,
     onTaskCompleteChange,
   } = props
@@ -17,7 +18,7 @@ const ToDoList = (props) => {
 
   return (
       <ul className="todo__list">
-        {tasks.map((task) => (
+        {(filteredTasks ?? tasks).map((task) => (
           <ToDoItem 
           className='todo__item'
           key = {task.id}
