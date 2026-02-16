@@ -1,4 +1,4 @@
-import { useState, useEffect, use} from "react"
+import { useState, useEffect} from "react"
 import AddTaskForm from "./AddTaskForm"
 import SearchTaskForm from "./SearchTaskForm"
 import ToDoInfo from "./ToDoInfo"
@@ -67,6 +67,7 @@ const ToDo = () => {
 
       setTasks([...tasks, newTask])
       setNewTaskTitle('')
+      setSearchQuery('')
 
     }
     

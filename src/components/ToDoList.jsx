@@ -8,7 +8,7 @@ const ToDoList = (props) => {
     onTaskCompleteChange,
   } = props
 
-  const hasTasks = true
+  const hasTasks = tasks.length > 0
 
   if (!hasTasks){
       return (
