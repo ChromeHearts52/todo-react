@@ -6,6 +6,8 @@ const ToDoList = (props) => {
     filteredTasks,
     onDeleteTaskButtonClick,
     onTaskCompleteChange,
+    firstIncompleteTaskRef,
+    firsrIncompleteTaskId,
   } = props
 
   const hasTasks = tasks.length > 0
@@ -21,6 +23,7 @@ const ToDoList = (props) => {
         {(filteredTasks ?? tasks).map((task) => (
           <ToDoItem 
           className='todo__item'
+          ref = {task.id === firsrIncompleteTaskId ? firstIncompleteTaskRef : null}
           key = {task.id}
           onDeleteTaskButtonClick = {onDeleteTaskButtonClick}
           onTaskCompleteChange = {onTaskCompleteChange}

@@ -6,9 +6,10 @@ const ToDoItem = (props) => {
     isDone,
     onDeleteTaskButtonClick,
     onTaskCompleteChange,
+    ref,
   } = props
   return (
-      <li className={`todo-item ${className}`}>
+      <li className={`todo-item ${className}`} ref = {ref}>
         <input
           className="todo-item__checkbox"
           id={id}

@@ -1,17 +1,13 @@
-import { useState, useEffect} from "react"
+import { useState, useEffect, useRef} from "react"
 import AddTaskForm from "./AddTaskForm"
 import SearchTaskForm from "./SearchTaskForm"
 import ToDoInfo from "./ToDoInfo"
 import ToDoList from "./ToDoList"
+import Button from "./Button"
 
 
 const ToDo = () => {
-  // const [tasks, setTasks] = useState([
-  //   {id: 'task-1', title: 'Научится программировать', isDone: true},
-  //   {id: 'task-2', title: 'Выучить английский', isDone: false},
-  //   {id: 'task-3', title: 'Научится играть в бильярд', isDone: true},
-  //   {id: 'task-4', title: 'Купить продукты', isDone: true},
-  // ])
+
   const [tasks, setTasks] = useState( () => {
     const savedTasks = localStorage.getItem('tasks')
 
@@ -28,7 +24,11 @@ const ToDo = () => {
 })
 
   const [newTaskTitle, setNewTaskTitle] = useState('')
+  const newTaskInputRef = useRef(null)
+  
   const [searchQuery, setSearchQuery] = useState('')
+  const firstIncompleteTaskRef = useRef(null)
+  const firsrIncompleteTaskId = tasks.find(({isDone}) => !isDone)?.id
 
 
   const DeleteAllTasks = () => {
@@ -58,6 +58,7 @@ const ToDo = () => {
   }
 
   const addTask = () => {
+
     if (newTaskTitle.trim().length > 0) {
       const newTask = {
         id: crypto?.randomUUID() ?? Date.now().toString(),
@@ -68,14 +69,20 @@ const ToDo = () => {
       setTasks([...tasks, newTask])
       setNewTaskTitle('')
       setSearchQuery('')
+      newTaskInputRef.current.focus()
 
     }
+
     
   }
 
   useEffect(() => {
     localStorage.setItem('tasks', JSON.stringify(tasks))
   },[tasks])
+
+  useEffect(() => {
+    newTaskInputRef.current.focus()
+  },[])
 
     const clearSearchQuery = searchQuery.trim().toLowerCase()
     const filteredTasks = clearSearchQuery.length > 0
@@ -89,6 +96,7 @@ const ToDo = () => {
         addTask = {addTask}
         newTaskTitle = {newTaskTitle}
         setNewTaskTitle ={setNewTaskTitle}
+        newTaskInputRef = {newTaskInputRef}
       />    
       <SearchTaskForm 
         searchQuery = {searchQuery}
@@ -99,9 +107,16 @@ const ToDo = () => {
         done = {tasks.filter(({isDone}) => isDone).length} 
         onDeleteAllButtonClick = {DeleteAllTasks}
       />
+      <Button 
+        onClick={() => firstIncompleteTaskRef.current?.scrollIntoView({behavior : 'smooth'})}
+      >
+        Show first incomplete task
+      </Button>
       <ToDoList 
         tasks = {tasks}
         filteredTasks = {filteredTasks}
+        firstIncompleteTaskRef = {firstIncompleteTaskRef}
+        firsrIncompleteTaskId = {firsrIncompleteTaskId}
         onDeleteTaskButtonClick = {DeleteTask}
         onTaskCompleteChange = {toggleTaskComplete}
       />
